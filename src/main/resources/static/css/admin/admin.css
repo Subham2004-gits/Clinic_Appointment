@@ -1,0 +1,37 @@
+/* ===== Admin Specific Styles ===== */
+h2 {
+    text-align: center;
+    margin-top: 20px;
+}
+
+table {
+    background-color: #fff;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+table tbody tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+table tbody tr:hover {
+    background-color: #e1f0ff;
+}
+
+ul {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 20px 0;
+}
+
+ul li a {
+    background-color: #2980b9;
+    color: #fff;
+    padding: 10px 15px;
+    border-radius: 4px;
+}
+
+ul li a:hover {
+    background-color: #1c5980;
+}

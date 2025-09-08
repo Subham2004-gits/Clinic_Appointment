@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${user.id} == null ? 'Create User' : 'Edit User'">User Form</title>
+    <!-- Correct way to reference CSS -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header>Smart Clinic Appointment System</header>
+
+<nav>
+    <ul>
+        <li><a th:href="@{/users}">Users</a></li>
+        <li><a th:href="@{/roles}">Roles</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+    <h2 th:text="${user.id} == null ? 'Create User' : 'Edit User'">User Form</h2>
+
+    <form th:action="@{${user.id} == null ? '/users/add' : '/users/edit/' + ${user.id}}" th:object="${user}" method="post">
+        <label for="username">Username:</label>
+        <input type="text" id="username" th:field="*{username}" placeholder="Enter username" required>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" th:field="*{email}" placeholder="Enter email" required>
+
+        <label for="password">Password:</label>
+        <!-- Correct way to use ternary in th:placeholder -->
+        <input type="password" id="password" th:field="*{password}"
+               th:placeholder="${user.id} == null ? 'Enter password' : 'Leave blank to keep current password'"/>
+
+        <label>Roles:</label>
+        <div th:each="role : ${roles}">
+            <input type="checkbox"
+                   th:id="${'role_' + role.id}"
+                   th:name="roleIds"
+                   th:value="${role.id}"
+                   th:checked="${user.roles.contains(role)}"/>
+            <label th:for="${'role_' + role.id}" th:text="${role.name}"></label>
+        </div>
+
+        <button type="submit">Save</button>
+    </form>
+
+    <a th:href="@{/users}">Back to User List</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Roles List</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+<body>
+<header>Smart Clinic Appointment System</header>
+
+<nav>
+    <ul>
+        <li><a th:href="@{/users}">Users</a></li>
+        <li><a th:href="@{/roles}">Roles</a></li>
+        <li><a th:href="@{/roles/add}">Add Role</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+    <h2>Roles List</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Role Name</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="role : ${roles}">
+            <td th:text="${role.id}"></td>
+            <td th:text="${role.name}"></td>
+            <td>
+                <a th:href="@{/roles/edit/{id}(id=${role.id})}">Edit</a> |
+                <a th:href="@{/roles/delete/{id}(id=${role.id})}" onclick="return confirm('Are you sure?')">Delete</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

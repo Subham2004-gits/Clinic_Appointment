@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add/Edit Role</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+<body>
+<header>Smart Clinic Appointment System</header>
+
+<nav>
+    <ul>
+        <li><a th:href="@{/users}">Users</a></li>
+        <li><a th:href="@{/roles}">Roles</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+    <h2 th:text="${role.id} != null ? 'Edit Role' : 'Add Role'"></h2>
+
+    <form th:action="@{${role.id} != null ? '/roles/edit/' + ${role.id} : '/roles/add'}" th:object="${role}" method="post">
+        <label for="name">Role Name:</label>
+        <input type="text" th:field="*{name}" placeholder="Enter role name" required>
+
+        <button type="submit">Save</button>
+    </form>
+</div>
+</body>
+</html>
